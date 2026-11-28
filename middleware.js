@@ -64,8 +64,8 @@ export default async function middleware(request, context) {
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify(event),
   }).catch(() => {});
-  if (context && typeof context.waitUntil === 'function') context.waitUntil(send);
-  else await send;
+  // ننتظر التسجيل (بحد أقصى 1.5 ثانية) عشان ما تضيع أي فتحة
+  await Promise.race([send, new Promise((r) => setTimeout(r, 1500))]);
 
   return Response.redirect(dest, 307);
 }
