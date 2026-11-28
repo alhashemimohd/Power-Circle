@@ -63,7 +63,7 @@ export default async function middleware(request, context) {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify(event),
-  }).catch(() => {});
+  }).then((r) => console.log('ph_status', r.status, code)).catch((e) => console.log('ph_error', String(e), code));
   // ننتظر التسجيل (بحد أقصى 1.5 ثانية) عشان ما تضيع أي فتحة
   await Promise.race([send, new Promise((r) => setTimeout(r, 1500))]);
 
