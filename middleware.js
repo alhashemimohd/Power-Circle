@@ -5,6 +5,12 @@ const PHONE = '96890990409';
 const PH_KEY = 'phc_rZhcfmdqAntDBLdDR2egt3p9o2WWPuEiR2HPBPiyDqfL';
 const PH_URL = 'https://eu.i.posthog.com/i/v0/e/';
 const FORM = '';
+// أسماء المؤثرين بالعربية للعرض فقط، والرابط يبقى بحروف إنجليزية.
+// المؤثر غير الموجود هنا يظهر اسمه بالإنجليزية من المسار نفسه.
+const INFLUENCER_NAMES = {
+  'abdullah-alisri': 'عبدالله العيسري',
+};
+
 const LINKS = {
   '/s': ['MST', 'مرحبًا، وصلني عن دائرة القوة من مصطفى (MST)، وأريد أن أعرف أكثر عن دائرة القوة'],
   '/h': ['HSH', 'مرحبًا، الهاشمي كلمني عن دائرة القوة وأبغى أعرف أكثر (HSH)'],
@@ -28,10 +34,10 @@ export default async function middleware(request, context) {
   if (path.startsWith('/i/')) {
     let name = path.slice(3);
     try { name = decodeURIComponent(name); } catch (e) {}
-    name = name.replace(/[^\p{L}\p{N}_.-]/gu, '').slice(0, 40) || 'unknown';
+    name = name.replace(/[^A-Za-z0-9_.-]/g, '').slice(0, 40) || 'unknown';
     code = 'INF-' + name;
-    // الاسم الظاهر يُشتق من المسار نفسه: الشرطة تصبح مسافة (عبدالله-العيسري ← عبدالله العيسري)
-    const shown = name.replace(/[-_]+/g, ' ').trim();
+    // الاسم الظاهر: من الجدول إن وُجد، وإلا من المسار (الشرطة تصبح مسافة)
+    const shown = INFLUENCER_NAMES[name.toLowerCase()] || name.replace(/[-_]+/g, ' ').trim();
     msg = 'مرحبًا، وصلني عن دائرة القوة من ' + shown + ' (' + code + ')، وأريد أن أعرف أكثر عن دائرة القوة';
   } else {
     [code, msg] = LINKS[path] || LINKS['/'];
