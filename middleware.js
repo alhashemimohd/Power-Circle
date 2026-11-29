@@ -4,7 +4,7 @@ export const config = { matcher: ['/', '/s', '/h', '/m', '/i/:path*'] };
 const PHONE = '96890990409';
 const PH_KEY = 'phc_rZhcfmdqAntDBLdDR2egt3p9o2WWPuEiR2HPBPiyDqfL';
 const PH_URL = 'https://eu.i.posthog.com/i/v0/e/';
-const FORM = '\n\n(أكمل البيانات قبل الإرسال، أو أرسلها رسالة صوتية)\nالاسم:\nنشاطي التجاري:\nعدد أفراد فريقي:\nأكبر تحدٍّ أواجهه الحين:';
+const FORM = '';
 const LINKS = {
   '/s': ['MST', 'مرحبًا، وصلني عن دائرة القوة من مصطفى (MST)، وأريد أن أعرف أكثر عن دائرة القوة'],
   '/h': ['HSH', 'مرحبًا، الهاشمي كلمني عن دائرة القوة وأبغى أعرف أكثر (HSH)'],
