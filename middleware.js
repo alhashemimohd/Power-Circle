@@ -6,9 +6,9 @@ const PH_KEY = 'phc_rZhcfmdqAntDBLdDR2egt3p9o2WWPuEiR2HPBPiyDqfL';
 const PH_URL = 'https://eu.i.posthog.com/i/v0/e/';
 const FORM = '\n\n(أكمل البيانات قبل الإرسال، أو أرسلها رسالة صوتية)\nالاسم:\nنشاطي التجاري:\nعدد أفراد فريقي:\nأكبر تحدٍّ أواجهه الحين:';
 const LINKS = {
-  '/s': ['MST', 'مرحبًا، وصلني عن دائرة القوة من مصطفى وأبغى أعرف أكثر (MST)'],
+  '/s': ['MST', 'مرحبًا، وصلني عن دائرة القوة من مصطفى (MST)، وأريد أن أعرف أكثر عن دائرة القوة'],
   '/h': ['HSH', 'مرحبًا، الهاشمي كلمني عن دائرة القوة وأبغى أعرف أكثر (HSH)'],
-  '/m': ['MNB', 'مرحبًا، أبغى أعرف أكثر عن دائرة القوة (MNB)'],
+  '/m': ['MNB', 'مرحبًا، أريد أن أعرف أكثر عن دائرة القوة (MNB)'],
   '/': ['WEB', 'مرحبًا، أبغى أعرف أكثر عن دائرة القوة (WEB)'],
 };
 
@@ -30,7 +30,7 @@ export default async function middleware(request, context) {
     try { name = decodeURIComponent(name); } catch (e) {}
     name = name.replace(/[^\p{L}\p{N}_.-]/gu, '').slice(0, 40) || 'unknown';
     code = 'INF-' + name;
-    msg = 'مرحبًا، شفت إعلان دائرة القوة وأبغى أعرف أكثر (' + code + ')';
+    msg = 'مرحبًا، شفت إعلان دائرة القوة، وأريد أن أعرف أكثر عن دائرة القوة (' + code + ')';
   } else {
     [code, msg] = LINKS[path] || LINKS['/'];
   }
