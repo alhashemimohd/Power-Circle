@@ -30,12 +30,9 @@ export default async function middleware(request, context) {
     try { name = decodeURIComponent(name); } catch (e) {}
     name = name.replace(/[^\p{L}\p{N}_.-]/gu, '').slice(0, 40) || 'unknown';
     code = 'INF-' + name;
-    // الاسم الظاهر للمؤثر يأتي من ?n=... إن وُجد، وإلا تُحذف عبارة "من ..." من الرسالة
-    let shown = url.searchParams.get('n') || '';
-    shown = shown.replace(/[\u0000-\u001F<>"]/g, '').trim().slice(0, 40);
-    msg = shown
-      ? 'مرحبًا، وصلني عن دائرة القوة من ' + shown + ' (' + code + ')، وأريد أن أعرف أكثر عن دائرة القوة'
-      : 'مرحبًا، وصلني عن دائرة القوة (' + code + ')، وأريد أن أعرف أكثر عن دائرة القوة';
+    // الاسم الظاهر يُشتق من المسار نفسه: الشرطة تصبح مسافة (عبدالله-العيسري ← عبدالله العيسري)
+    const shown = name.replace(/[-_]+/g, ' ').trim();
+    msg = 'مرحبًا، وصلني عن دائرة القوة من ' + shown + ' (' + code + ')، وأريد أن أعرف أكثر عن دائرة القوة';
   } else {
     [code, msg] = LINKS[path] || LINKS['/'];
   }
