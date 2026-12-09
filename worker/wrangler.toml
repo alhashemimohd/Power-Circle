@@ -1,0 +1,6 @@
+# نشر روابط دائرة القوة على Cloudflare Workers
+# الأمر: npx wrangler deploy
+# الدومين المخصص يُضاف من لوحة Cloudflare: Workers & Pages ← اسم الـ Worker ← Settings ← Domains & Routes ← Add ← Custom domain
+name = "power-circle-links"
+main = "index.js"
+compatibility_date = "2026-01-01"
