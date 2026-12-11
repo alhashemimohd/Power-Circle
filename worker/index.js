@@ -10,6 +10,7 @@ const FORM = '';
 const INFLUENCER_NAMES = {
   'alisri': 'عبدالله العيسري',
   'abdullah-alisri': 'عبدالله العيسري',
+  'ok': 'عمر الكندي',
 };
 
 const LINKS = {
