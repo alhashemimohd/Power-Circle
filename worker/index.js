@@ -35,14 +35,22 @@ export default {
     const path = url.pathname.replace(/\/+$/, '') || '/';
     let code, msg;
 
+    // رابط المؤثر: /<slug> مباشرة، ويبقى /i/<slug> يعمل للروابط القديمة
+    let slug = null;
     if (path.startsWith('/i/')) {
-      let name = path.slice(3);
-      try { name = decodeURIComponent(name); } catch (e) {}
-      name = name.replace(/[^A-Za-z0-9_.-]/g, '').slice(0, 40) || 'unknown';
-      code = 'INF-' + name;
-      const shown = INFLUENCER_NAMES[name.toLowerCase()] || name.replace(/[-_]+/g, ' ').trim();
-      msg = 'مرحبًا، وصلني عن دائرة القوة من ' + shown + ' (' + code + ')، وأريد أن أعرف أكثر عن دائرة القوة';
-    } else {
+      slug = path.slice(3);
+    } else if (path !== '/' && !LINKS[path] && path.indexOf('/', 1) === -1) {
+      slug = path.slice(1);
+    }
+    if (slug !== null) {
+      try { slug = decodeURIComponent(slug); } catch (e) {}
+      if (/^[A-Za-z0-9_.-]{1,40}$/.test(slug)) {
+        code = 'INF-' + slug;
+        const shown = INFLUENCER_NAMES[slug.toLowerCase()] || slug.replace(/[-_]+/g, ' ').trim();
+        msg = 'مرحبًا، وصلني عن دائرة القوة من ' + shown + ' (' + code + ')، وأريد أن أعرف أكثر عن دائرة القوة';
+      }
+    }
+    if (!msg) {
       [code, msg] = LINKS[path] || LINKS['/'];
     }
 
